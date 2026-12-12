@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-PromptpulseApplication<com.novastack-promptpulse>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.novastack.promptpulse.PromptpulseApplication",
+            "projectName": "com.novastack-promptpulse",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
