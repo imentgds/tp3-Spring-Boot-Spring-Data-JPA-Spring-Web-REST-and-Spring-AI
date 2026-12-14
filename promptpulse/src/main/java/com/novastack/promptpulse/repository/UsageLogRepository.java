@@ -11,11 +11,10 @@ import com.novastack.promptpulse.model.UsageLog;
 public interface UsageLogRepository extends JpaRepository<UsageLog, Long> {
 
     @Query("""
-          SELECT COALESCE(SUM(u.inputTokens + u.outputTokens), 0L)
-       FROM UsageLog u
-       WHERE u.engineer.id = :engineerId
-         AND u.usedAt >= :start
-         AND u.usedAt < :end
+          SELECT SUM(u.inputTokens + u.outputTokens)
+          FROM UsageLog u
+          WHERE u.engineer.id = :engineerId
+          AND u.usedAt >= :start AND u.usedAt < :end
            """)
     long sumTokensForPeriod(@Param("engineerId") Long engineerId,
                             @Param("start") LocalDateTime start,

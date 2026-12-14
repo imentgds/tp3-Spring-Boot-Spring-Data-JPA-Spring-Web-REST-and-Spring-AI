@@ -2,6 +2,12 @@
     "configurations": [
         {
             "type": "java",
+            "name": "PromptPulseMcpServerApplication",
+            "request": "launch",
+            "mainClass": "com.novastack.promptpulse.mcpserver.PromptPulseMcpServerApplication"
+        },
+        {
+            "type": "java",
             "name": "Spring Boot-PromptpulseApplication<com.novastack-promptpulse>",
             "request": "launch",
             "cwd": "${workspaceFolder}",

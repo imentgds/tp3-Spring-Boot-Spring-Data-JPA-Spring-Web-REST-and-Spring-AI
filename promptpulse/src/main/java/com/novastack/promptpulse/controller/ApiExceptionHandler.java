@@ -25,6 +25,15 @@ public class ApiExceptionHandler {
     public ResponseEntity<Map<String, Object>> badRequest(Exception ex) {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
+    @ExceptionHandler(Exception.class)
+public ResponseEntity<Map<String, Object>> serverError(Exception ex) {
+    ex.printStackTrace();
+    Throwable root = ex;
+    while (root.getCause() != null) root = root.getCause();
+    return build(HttpStatus.INTERNAL_SERVER_ERROR,
+            ex.getClass().getSimpleName() + " -> " + root.getClass().getSimpleName()
+            + ": " + root.getMessage());
+}
 
     private ResponseEntity<Map<String, Object>> build(HttpStatus status, String message) {
         return ResponseEntity.status(status).body(Map.of(
